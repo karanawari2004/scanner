@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./Login.css";
 
+// Password is read from the .env file (VITE_LOGIN_PASSWORD)
 const LOGIN_PASSWORD = import.meta.env.VITE_LOGIN_PASSWORD;
 
 function Login({ onLogin }) {

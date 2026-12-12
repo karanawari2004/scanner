@@ -3,8 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { Html5Qrcode } from "html5-qrcode";
 import "./Scaninfo.css";
 
-const API_URL =
-  "https://riztix-backend.onrender.com/api/support/ticket-lookup";
+// Base URL comes from .env (VITE_API_BASE_URL). Trailing slashes are removed.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(
+  /\/+$/,
+  ""
+);
+
+const API_URL = `${API_BASE_URL}/api/support/ticket-lookup`;
 
 function ScanInfo({ onLogout }) {
   const navigate = useNavigate();
@@ -83,6 +88,12 @@ function ScanInfo({ onLogout }) {
   // =====================================
 
   const lookupTicket = async (qrCode, alreadyLocked = false) => {
+    if (!API_BASE_URL) {
+      setError("API configuration is missing.");
+      processingRef.current = false;
+      return;
+    }
+
     if (!qrCode || !qrCode.trim()) {
       setError("Invalid QR code. Please scan again.");
       processingRef.current = false;
